@@ -147,12 +147,12 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
           children: [
             _buildDateSelector(),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             _buildRamadanTimes(sehriEnd, prayerTimes.maghrib),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
             Row(
               children: [
                 const Expanded(
@@ -170,7 +170,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
                       color: const Color(0xFFE2F2E9),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     child: const Text(
                       'পরবর্তী ওয়াক্ত',
@@ -183,7 +183,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
                   ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 7),
             Card(
               elevation: 1,
               shadowColor: Colors.black12,
@@ -206,11 +206,11 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             _buildSunriseTile(prayerTimes.sunrise),
-            const SizedBox(height: 18),
+            const SizedBox(height: 12),
             Container(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: const Color(0xFFEAF1ED),
                 borderRadius: BorderRadius.circular(14),
@@ -233,7 +233,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
                 ],
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 12),
             const Center(
               child: Text(
                 'আল্লাহ আমাদের নামাজ ও রোজা কবুল করুন',
@@ -252,7 +252,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
 
   Widget _buildDateSelector() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
@@ -265,6 +265,8 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
           IconButton(
             tooltip: 'আগের দিন',
             onPressed: () => changeDate(-1),
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
             icon: const Icon(Icons.chevron_left_rounded),
             color: PrayerApp.primary,
           ),
@@ -291,6 +293,8 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
           IconButton(
             tooltip: 'পরের দিন',
             onPressed: () => changeDate(1),
+            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
             icon: const Icon(Icons.chevron_right_rounded),
             color: PrayerApp.primary,
           ),
@@ -313,7 +317,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 17, 16, 18),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
         child: Column(
           children: [
             const Row(
@@ -327,7 +331,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
@@ -347,7 +351,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 6),
             const Text(
               'সেহরি শেষের সময় ফজরের ৩ মিনিট আগে ধরে গণনা করা হয়েছে',
               style: TextStyle(color: Colors.white70, fontSize: 10),
@@ -366,9 +370,9 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
     return Column(
       children: [
         Icon(icon, color: Colors.white70, size: 21),
-        const SizedBox(height: 6),
+        const SizedBox(height: 3),
         Text(title, style: const TextStyle(color: Colors.white70, fontSize: 12)),
-        const SizedBox(height: 5),
+        const SizedBox(height: 3),
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
@@ -395,12 +399,12 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
         color: isNext ? const Color(0xFFEAF5EE) : Colors.transparent,
         borderRadius: BorderRadius.circular(14),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       child: Row(
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: 34,
+            height: 34,
             decoration: BoxDecoration(
               color: isNext ? const Color(0xFFD4EBDD) : const Color(0xFFF0F4F1),
               borderRadius: BorderRadius.circular(12),
@@ -447,7 +451,7 @@ class _PrayerHomePageState extends State<PrayerHomePage> {
 
   Widget _buildSunriseTile(DateTime sunrise) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: const Color(0xFFFFF5DF),
         borderRadius: BorderRadius.circular(15),
